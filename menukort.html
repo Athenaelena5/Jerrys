@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="menukort.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="menukort.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100..900&family=Kalnia:wght@100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Sen:wght@400..800&family=Teko:wght@300..700&display=swap" rel="stylesheet">
+    <!-- Added global fonts for consistency -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Jerry's Menukort</title>
+</head>
+   
+<body>
+    <div class="off-screen-menu">
+        <ul>
+            <li><a href="index.html">Forside</a></li>
+            <li><a href="menukort.html">Menukort</a></li>
+            <li><a href="om-os.html">Om os</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </div>
+    
+    <nav>
+        <div class="ham-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <header> 
+       <nav class="header-nav">
+            <a href="index.html" class="logo">
+                <img src="images/goldlogo.png" alt="Logo" class="logo-desktop">
+                <img src="images/mobillogo.png" alt="Rød banner logo" class="logo-mobile">
+            </a>
+            <ul class="nav-links">
+                <li><a href="menukort.html">Menukort</a></li>
+                <li><a href="info.html">Information</a></li>
+                <li><a href="logind.html">log-ind</a></li>
+            </ul>
+            <!-- Cart Section in Header -->
+            <div class="header-cart">
+                <div class="cart-icon" id="cart-icon">
+                    <a href="shop.html">
+                        <img src="images/kurv ikon.png" alt="Indkøbskurv">
+                    </a>
+                    <div class="cart-badge" id="cart-badge" style="display: none;">0</div>
+                </div>
+                <div class="cart-content" id="cart-content" style="display: none;">
+                    <div class="cart-header">
+                        <h3>Indkøbskurv</h3>
+                        <button class="cart-close" id="cart-close">×</button>
+                    </div>
+                    <div class="cart-items">
+                        <ul id="cart-list"></ul>
+                        <div class="cart-empty" id="cart-empty">
+                            <div class="cart-empty-icon">
+                                <svg class="cart-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Modern Shopping Cart -->
+                                    <!-- Cart Handle -->
+                                    <path class="cart-handle" d="M9 22c0.55 0 1-0.45 1-1s-0.45-1-1-1-1 0.45-1 1 0.45 1 1 1z"/>
+                                    <!-- Cart Body -->
+                                    <path class="cart-body" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-0.9 2-2V6c0-1.1-0.9-2-2-2zM7 18c-1.1 0-1.99-0.9-1.99-2S5.9 14 7 14s1.99.9 1.99 2S8.1 18 7 18zm10 0c-1.1 0-1.99-0.9-1.99-2S15.9 14 17 14s1.99.9 1.99 2S18.1 18 17 18z"/>
+                                    <!-- Cart Wheels -->
+                                    <circle class="cart-wheels" cx="7" cy="18" r="1"/>
+                                    <circle class="cart-wheels" cx="17" cy="18" r="1"/>
+                                    <!-- Shopping Bag -->
+                                    <path class="cart-body" d="M16 6V4c0-1.1-0.9-2-2-2h-4c-1.1 0-2 0.9-2 2v2H4v2h16V6h-4z"/>
+                                </svg>
+                            </div>
+                            <p class="cart-empty-text">Din kurv er tom</p>
+                        </div>
+                    </div>
+                    <div class="cart-footer">
+                        <div class="cart-total">
+                            <span class="cart-total-label">Total</span>
+                            <span class="cart-total-price" id="total-price">0 DKK</span>
+                        </div>
+                        <div class="cart-actions">
+                            <button class="cart-btn cart-clear-btn" id="cart-clear">Ryd kurv</button>
+                            <button class="cart-btn cart-checkout-btn" id="cart-checkout">Bestil</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div id="error-message" class="error-message" style="display: none;">
+            Du kan ikke tilføje dette element til din bestilling..
+        </div>
+    </header>
+
+    <!-- Product Added to Cart Overlay -->
+    <div id="product-added-overlay" class="product-added-overlay" style="display: none;">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <div class="overlay-title">
+                    <span class="checkmark">✓</span>
+                    <span>Produkt tilføjet til kurv</span>
+                </div>
+                <button class="overlay-close" id="overlay-close">×</button>
+            </div>
+            
+            <div class="overlay-product">
+                <div class="product-image">
+                    <img id="overlay-product-image" src="" alt="Product">
+                </div>
+                <div class="product-info">
+                    <h3 id="overlay-product-name"></h3>
+                </div>
+            </div>
+            
+            <div class="overlay-actions">
+                <button class="overlay-btn view-cart-btn" id="view-cart-btn" onclick="location.href='indkoebskurv.html'">
+                    Se indkøbskurv (<span id="overlay-cart-count">0</span>)
+                </button>
+                
+                <div class="terms-checkbox">
+                    <input type="checkbox" id="terms-checkbox" checked>
+                    <label for="terms-checkbox">Jeg har læst og accepteret <a href="handelsbetingelser.html" target="_blank">handelsbetingelser</a></label>
+                </div>
+                
+                <a href="#" class="continue-shopping" id="continue-shopping">
+                    Fortsæt med at handle
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <main class="menu-section">
+        <!-- Menu Header -->
+        <div class="menu-header">
+            <h1>Vores Menu</h1>
+            <p>Udforsk vores lækre retter og find din nye favorit</p>
+        </div>
+
+        <!-- Category Navigation -->
+        <div class="category-nav">
+            <button class="category-btn active" data-category="pizza">Pizzaer</button>
+            <button class="category-btn" data-category="burgers">Burgere & Sandwich</button>
+            <button class="category-btn" data-category="grill">Grillretter & øvrige</button>
+            <button class="category-btn" data-category="sauces">Snacks & dips</button>
+            <button class="category-btn" data-category="drinks">Drikkevarer</button>
+        </div>
+
+        <!-- Pizza Section -->
+        <section class="menu-category active" id="pizza">
+            <div class="category-header">
+                <h2>Pizzaer</h2>
+                <p>Håndlavede pizzaer med friske ingredienser - Vælg din størrelse</p>
+            </div>
+            
+            <!-- Regular Pizzas -->
+            <div class="pizza-subsection">
+                <h3 class="subsection-title">Regulære Pizzaer</h3>
+                <p class="subsection-description"/p>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/margarita.jpg" alt="Pepperoni Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>1. Margherita</h3>
+                            <p class="menu-description">Tomat, ost, tomatskiver</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">65 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Margherita" data-size="Lille 26x26" data-price="69">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">75 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Margherita" data-size="Mellem 29x29" data-price="89">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">145 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Margherita" data-size="Stor 40x40" data-price="109">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/2.jpg" alt="Margherita Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>2. Proscitutto</h3>
+                            <p class="menu-description">Tomat, ost, skinke</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">75 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Margherita Pizza" data-size="Lille 26x26" data-price="59">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Margherita Pizza" data-size="Mellem 29x29" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">150 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Margherita Pizza" data-size="Stor 40x40" data-price="99">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/pepperonii.jpg" alt="Hawaiian Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>3. Pepperoni</h3>
+                            <p class="menu-description">Tomat, ost, pepperoni</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">75 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Hawaiian Pizza" data-size="Lille 26x26" data-price="75">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Hawaiian Pizza" data-size="Mellem 29x29" data-price="95">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">150 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Hawaiian Pizza" data-size="Stor 40x40" data-price="115">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_4 Capricciosa.jpg" alt="Veggie Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>4. Capriccioca</h3>
+                            <p class="menu-description">Tomat, ost, skinke, champignon</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">75 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Veggie Pizza" data-size="Lille 26x26" data-price="65">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Veggie Pizza" data-size="Mellem 29x29" data-price="85">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">150 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Veggie Pizza" data-size="Stor 40x40" data-price="105">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_5 Italia.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>5. Italia</h3>
+                            <p class="menu-description">Tomat, ost, oksekød, løg, peberfrugt</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">75 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">150 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_6 Roma.jpg" alt="Supreme Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>6. Roma </h3>
+                            <p class="menu-description">Tomatsauce, ost, oksekød, champignon, løg</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">75 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Supreme Pizza" data-size="Lille 26x26" data-price="85">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Supreme Pizza" data-size="Mellem 29x29" data-price="105">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">150 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Supreme Pizza" data-size="Stor 40x40" data-price="125">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_7 Marcel.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>7. Marcel</h3>
+                            <p class="menu-description">Tomat, ost, cocktailpølser, oksekød, pepperoni, bacon
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_Kartoffel Nordsmage.jpg" alt="Margherita Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>8. Kartoffel nordsmag</h3>
+                            <p class="menu-description">Frisk mozzarella, hjemmelavet pesto og kartofler </p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Margherita Pizza" data-size="Lille 26x26" data-price="59">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Margherita Pizza" data-size="Mellem 29x29" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Margherita Pizza" data-size="Stor 40x40" data-price="99">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_12 Rustica.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>12. Rustica </h3>
+                            <p class="menu-description">Tomat, ost, skinke, champignon, løg, bacon, peberfrugt</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_13 Cacciatore.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>13. Cacciatore  </h3>
+                            <p class="menu-description">Tomat, ost, kylling, oksekød, løg, bacon</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">85 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">95 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_15 Napolitana.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>15. Napolitana  </h3>
+                            <p class="menu-description">Tomat, ost, kapers, oliven, ansjoser</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">75 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">85 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">155 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_16 Mafioso.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>16. Mafioso  </h3>
+                            <p class="menu-description">Tomat, ost, skinke, løg, ananas</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_17 Mexicana (1).jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>17. Mexicana  </h3>
+                            <p class="menu-description">Tomat, ost, skinke, pepperoni, løg, peberfrugt</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_18 Gorgonzola 1.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>18. Gorgonzola 1  </h3>
+                            <p class="menu-description">Tomat, ost, oksekød, løg, champignon, gorgonzola
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_19 Gorgonzola 2.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>19. Gorgonzola 2  </h3>
+                            <p class="menu-description">Tomat, ost, oksemørbrad, løg, champignon, gorgonzola
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">110 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">120 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">210 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_21 Jerrys Special 1.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>21. Jerrys Special 1  </h3>
+                            <p class="menu-description">Tomat, ost, skinke, cocktailpølser, oksekød, bacon</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>22. Jerrys Special 2  </h3>
+                            <p class="menu-description">Tomat, ost, skinke, oksekød, pepperoni, champignon, løg, kapers, ananas, gorgonzola</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_23 Diavol.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>23. Diavol </h3>
+                            <p class="menu-description">Tomat, ost, pepperoni, ananas, peberfrugt</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_24 Bambino.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>24. Bambino </h3>
+                            <p class="menu-description">Tomat, ost, skinke, cocktailpølser
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_25 Hot.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>25. Hot </h3>
+                            <p class="menu-description">Hot tacosauce, ost, oksekød, cocktailpølser, løg, oliven
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">85 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">95 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">180 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_28 Ventura.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>28. Ventura   </h3>
+                            <p class="menu-description">Tomat, ost, løg, kebab, tomatskiver, salat, creme fraiche dressing
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">85 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">95 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">180 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_28A Jerry's Special 3.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>28A. Jerrys Special 3 </h3>
+                            <p class="menu-description">Tomat, ost, kebab, pepperoni, salat, creme fraiche dressing</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">100 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">190 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_29 Arriva.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>29. Arriva   </h3>
+                            <p class="menu-description">Tomat, ost, oksekød, pepperoni, løg, peberfrugt, champignon
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_30 Gino.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>30. Gino  </h3>
+                            <p class="menu-description">Tomat, ost, kylling, ananas, bacon
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">85 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">95 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">180 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_31 Amigo.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>31. Amigo </h3>
+                            <p class="menu-description">Hot tacosauce, ost, kebab, løg, pepperoni, tomatskiver, jalapenos, gorgonzola</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">100 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">190 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_32 Meat lover.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>32. Meat Lover  </h3>
+                            <p class="menu-description">Tomat, ost, oksekød, kebab, skinke, pepperoni, bacon, cocktailpølser</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">110 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">200 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_33 Donya.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>33. Donya   </h3>
+                            <p class="menu-description">Tomat, ost, kebab, paprika, løg, pepperoni</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">100 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">190 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_34 Jerrys Special 4.jpg" alt="BBQ Chicken Pizza" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>34. Jerrys Special 4  </h3>
+                            <p class="menu-description">Tomat, ost, kylling, løg, peberfrugt, karrysauce</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">90 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">100 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">190 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="BBQ Chicken Pizza" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Vegetariana Pizzas -->
+            <div class="pizza-subsection">
+                <h3 class="subsection-title">Vegetariana Pizzaer</h3>
+                <p class="subsection-description">Lækre vegetariske pizzaer med friske grøntsager</p>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_35 Vegetariana 1.jpg" alt="Vegetariana 1" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>35. Vegetariana 1</h3>
+                            <p class="menu-description">Tomat, ost, spinat, løg, kapers, peberfrugt, champignon</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">75 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Vegetariana 1" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">85 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Vegetariana 1" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Vegetariana 1" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_36 Vegetariana 2.jpg" alt="Vegetariana 2" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>36. Vegetariana 2</h3>
+                            <p class="menu-description">Tomat, ost, artiskok, løg, champignon, asparges, kapers
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">75 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Vegetariana 2" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">85 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Vegetariana 2" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Vegetariana 2" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_37 Vegetariana 3.jpg" alt="Vegetariana 3" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>37. Vegetariana 3</h3>
+                            <p class="menu-description">Tomat, ost, champignon, løg, peberfrugt, majs, asparges, oliven, hvidløg</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">75 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Vegetariana 3" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">85 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Vegetariana 3" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Vegetariana 3" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_35 Vegetariana 4.jpg" alt="Vegetariana 4" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>38. Vegetariana 4</h3>
+                            <p class="menu-description">Tomat, ost, ekstra champignon, spinat, gorgonzola, hvidløg
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">75 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Vegetariana 4" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Mellem 29x29</span>
+                                        <span class="price">85 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Vegetariana 4" data-size="Mellem 29x29" data-price="99">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 40x40</span>
+                                        <span class="price">170 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Vegetariana 4" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Children's Pizzas -->
+            <div class="pizza-subsection">
+                <h3 class="subsection-title">Børnepizzaer</h3>
+                <p class="subsection-description"></p>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_40 Pinocchio.jpg" alt="Børnepizza Pepperoni" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>40. Pinocchio </h3>
+                            <p class="menu-description">Tomat, ost, cocktailpølser</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">26x26 cm</span>
+                                        <span class="price">65 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Børnepizza Pepperoni" data-size="20x20 cm" data-price="45">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="" alt="Børnepizza Ost" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>41. Pumba </h3>
+                            <p class="menu-description">Tomat, ost, pepperoni</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">26x26 cm</span>
+                                        <span class="price">65 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Børnepizza Ost" data-size="20x20 cm" data-price="40">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="" alt="Børnepizza Skinke" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>42. Askepot </h3>
+                            <p class="menu-description">Tomat, ost, skinke</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">26x26 cm</span>
+                                        <span class="price">65 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Børnepizza Skinke" data-size="20x20 cm" data-price="42">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/wPT_43 Alladin.jpg" alt="Børnepizza Kylling" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>43. Alladin </h3>
+                            <p class="menu-description">Tomat, ost, oksekød</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">26x26 cm</span>
+                                        <span class="price">65 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Børnepizza Kylling" data-size="20x20 cm" data-price="44">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calzones -->
+            <div class="pizza-subsection">
+                <h3 class="subsection-title">Calzones</h3>
+                <p class="subsection-description"></p>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/calzone.jpg" alt="Calzone Pepperoni" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>8. Calzone 1  </h3>
+                            <p class="menu-description">Tomat, ost, skinke, kylling , champignon
+                            </p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">70 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Calzone Pepperoni" data-size="Lille 26x26" data-price="75">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 29x29</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Calzone Pepperoni" data-size="Stor 40x40" data-price="115">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/calzone.jpg" alt="Calzone Skinke" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>9. Calzone 2  </h3>
+                            <p class="menu-description">Tomat, ost, spaghetti, kødsauce</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">70 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Calzone Skinke" data-size="Lille 26x26" data-price="79">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 29x29</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Calzone Skinke" data-size="Stor 40x40" data-price="119">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-image">
+                            <img src="images/calzone.jpg" alt="Calzone Veggie" class="menu-image">
+                        </div>
+                        <div class="menu-item-content">
+                            <h3>10. Calzone 3  </h3>
+                            <p class="menu-description">Tomat, ost, spaghetti, kebab, løg</p>
+                            <div class="menu-item-footer">
+                                <div class="price-options">
+                                    <div class="price-option">
+                                        <span class="size-label">Lille 26x26</span>
+                                        <span class="price">70 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Calzone Veggie" data-size="Lille 26x26" data-price="72">+</button>
+                                    </div>
+                                    <div class="price-option">
+                                        <span class="size-label">Stor 29x29</span>
+                                        <span class="price">80 DKK</span>
+                                        <button class="add-to-cart-btn" data-name="Calzone Veggie" data-size="Stor 40x40" data-price="112">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Burgers & Sandwich Section -->
+        <section class="menu-category" id="burgers">
+            <div class="category-header">
+                <h2>Burgere & Sandwich</h2>
+                <p>Lækre burgere og sandwich med friske ingredienser - Vælg mellem enkelt burger eller komplet menu</p>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/wPT_81 Jerrys favorit burger.jpg" alt="Classic Burger" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>81. Jerrys favorit burger</h3>
+                        <p class="menu-description">Cheeseburger med crispy løgringe, BBQ sauce, iceberg & pickles. Bolle smurt med Jerry’s mayo.</p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">Enkelt Burger</span>
+                                    <span class="price">70 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Jerrys favorit burger" data-size="Enkelt Burger" data-price="65">+</button>
+                                </div>
+                                <div class="price-option">
+                                    <span class="size-label">Komplet Menu</span>
+                                    <span class="price">95 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Jerrys favorit burger" data-size="Komplet Menu" data-price="95">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/wPT_82 Mexican burger.jpg" alt="Chicken Sandwich" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>82. Mexican burger</h3>
+                        <p class="menu-description">Chesseburger, iceberg, tomat, pickles, jalapenos, salsa & sprøde nachos. Bolle smurt med Jerry’s chilimayo.</p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">Enkelt Sandwich</span>
+                                    <span class="price">70 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Mexican burger" data-size="Enkelt Sandwich" data-price="55">+</button>
+                                </div>
+                                <div class="price-option">
+                                    <span class="size-label">Komplet Menu</span>
+                                    <span class="price">95 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Mexican burger" data-size="Komplet Menu" data-price="85">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/wPT_83 Cheeseburger.jpg" alt="Grande Bacon Cheese Burger" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>83. Cheeseburger</h3>
+                        <p class="menu-description">Cheeseburger, iceberg, tomat, pickles. Bolle smurt med Jerry’s mayo.</p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">Enkelt Burger</span>
+                                    <span class="price">70 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Grande Bacon Cheese Burger" data-size="Enkelt Burger" data-price="60">+</button>
+                                </div>
+                                <div class="price-option">
+                                    <span class="size-label">Komplet Menu</span>
+                                    <span class="price">95 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Grande Bacon Cheese Burger" data-size="Komplet Menu" data-price="90">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/wPT_83 Cheeseburger.jpg" alt="Cheese Burger" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>84. Grande Bacon & Cheese burger</h3>
+                        <p class="menu-description">Dobbelt cheeseburger, bacon, iceberg, tomat, pickles. Bolle smurt med Jerry’s mayo.</p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">Enkelt Burger</span>
+                                    <span class="price">80 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Cheese Burger" data-size="Enkelt Burger" data-price="85">+</button>
+                                </div>
+                                <div class="price-option">
+                                    <span class="size-label">Komplet Menu</span>
+                                    <span class="price">110 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Cheese Burger" data-size="Komplet Menu" data-price="115">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="" alt="Cheese Burger" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>85. Kyllingeburger</h3>
+                        <p class="menu-description">Kyllingfilet, iceberg, tomat, pickles. Bolle smurt med Jerry’s mayo.</p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">Enkelt Burger</span>
+                                    <span class="price">70 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Cheese Burger" data-size="Enkelt Burger" data-price="85">+</button>
+                                </div>
+                                <div class="price-option">
+                                    <span class="size-label">Komplet Menu</span>
+                                    <span class="price">95 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Cheese Burger" data-size="Komplet Menu" data-price="115">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/wPT_110 Sandwich med kylling og bacon.jpg" alt="BBQ Burger" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Sandwich med kylling og bacon</h3>
+                        <p class="menu-description">Kylling med bacon, grøntsager og mayo</p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">Enkelt Burger</span>
+                                    <span class="price">75 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Sandwich med kylling og bacon" data-size="Enkelt Burger" data-price="75">+</button>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grill retter og pita Section -->
+        <section class="menu-category" id="grill">
+            <div class="category-header">
+                <h2>Grillretter & øvrige</h2>
+                <p>Lækre grillretter og friske pita med forskellige fyld</p>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/grillkylling.jpg" alt="Kylling pita" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Kylling pita</h3>
+                        <p class="menu-description">Grillet kylling med salat og grøntsager i frisk pita</p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">Enkelt pita</span>
+                                    <span class="price">45 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Kylling pita" data-size="Enkelt pita" data-price="45">+</button>
+                                </div>
+                              
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/wPT_Kebabmix.jpg" alt="Kebab pita" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Kebabmix</h3>
+                        <p class="menu-description">Autentisk kebab med løg, salat og hvidløgssauce</p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">Enkelt pita</span>
+                                    <span class="price">50 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Kebab pita" data-size="Enkelt pita" data-price="50">+</button>
+                                </div>
+                             
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/spaghetti.png" alt="Falafel pita" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Spaghetti med kødsovs</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">Spaghetti</span>
+                                    <span class="price">75 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Falafel pita" data-size="Enkelt pita" data-price="40">+</button>
+                                </div>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/chiliconcarne.png" alt="Grillet kylling" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Chili Con Carne</h3>
+                        <p class="menu-description">Saftig grillet kylling med krydderier og citron</p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">200g</span>
+                                    <span class="price">65 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Grillet kylling" data-size="200g" data-price="65">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="" alt="Grillet lammekød" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Kæmpe rulle med kebab</h3>
+                        <p class="menu-description">Mørt lammekød med middelhavskrydderier</p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">180g</span>
+                                    <span class="price">85 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Grillet lammekød" data-size="180g" data-price="85">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="" alt="Mixed grill" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Kæmpe rulle med kylling</h3>
+                        <p class="menu-description">Blanding af kylling, lammekød og kød med ris</p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">Stor portion</span>
+                                    <span class="price">95 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Mixed grill" data-size="Stor portion" data-price="95">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sauces & Sides Section -->
+        <section class="menu-category" id="sauces">
+            <div class="category-header">
+                <h2>Snacks & dips</h2>
+                <p>Perfekte hjemmelavede dips og tilbehør til din måltid</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/pommes.png" alt="Pommes Frites" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>88. Pommes frites</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">Mellem</span>
+                                    <span class="price">40 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Pommes Frites" data-size="Mellem" data-price="25">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/chilicheese.png" alt="Chili Mayo" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>105. Chili Cheese Tops</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">4 stk.</span>
+                                    <span class="price">25 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Chili Mayo" data-size="30ml" data-price="8">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/mozarella.png" alt="Chili Mayo" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>106. Mozzarella Sticks</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">4 stk.</span>
+                                    <span class="price">30 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Chili Mayo" data-size="30ml" data-price="8">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/logringe.png" alt="Chili Mayo" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>107. Crispy Løgringe</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">4 stk.</span>
+                                    <span class="price">15 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Chili Mayo" data-size="30ml" data-price="8">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="" alt="Chili Mayo" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>108. Snack Box</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">12 stk.</span>
+                                    <span class="price">60 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Chili Mayo" data-size="30ml" data-price="8">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/aioli.jpg" alt="Chili Mayo" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Aioli</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">1 atk.</span>
+                                    <span class="price">10 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Chili Mayo" data-size="30ml" data-price="8">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/bbq.jpg" alt="Chili Mayo" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>BBQ sovs</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">1 stk.</span>
+                                    <span class="price">10 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Chili Mayo" data-size="30ml" data-price="8">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/wPT_Remoulade.jpg" alt="Chili Mayo" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Remoulade</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">1 stk.</span>
+                                    <span class="price">10 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Chili Mayo" data-size="30ml" data-price="8">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/wPT_Mayo.jpg" alt="Chili Mayo" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Mayo</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">1 stk.</span>
+                                    <span class="price">10 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Chili Mayo" data-size="30ml" data-price="8">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/pesto.jpg" alt="Chili Mayo" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Pesto</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">1 stk.</span>
+                                    <span class="price">10 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Chili Mayo" data-size="30ml" data-price="8">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/wPT_Ketchup.jpg" alt="Chili Mayo" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Ketchup</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">1 stk.</span>
+                                    <span class="price">10 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Chili Mayo" data-size="30ml" data-price="8">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/chilimayo.jpg" alt="Garlic Sauce" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Chilimayo</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">1 stk.</span>
+                                    <span class="price">10 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Hvidløgssauce" data-size="30ml" data-price="8">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/hvidløgsolie.jpg" alt="Onion Rings" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Hvidløgsolie</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">1 stk.</span>
+                                    <span class="price">10 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Løgringe" data-size="8 stk" data-price="20">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/chiliolie.jpg" alt="Chicken Wings" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Chili olie</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">1 stk.</span>
+                                    <span class="price">10 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Kyllingevinger" data-size="6 stk" data-price="45">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/bernaise.jpg" alt="Caesar Salad" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Bernaise sovs</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">1 stk.</span>
+                                    <span class="price">10 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Caesar Salat" data-size="Stor" data-price="35">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Drinks Section -->
+        <section class="menu-category" id="drinks">
+            <div class="category-header">
+                <h2>Drikkevarer</h2>
+                <p>Forfriskende drikke til din måltid</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/pepsi.png" alt="Coca Cola" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Pepsi</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">33 cl.</span>
+                                    <span class="price">15 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Pepsi" data-size="330ml" data-price="15">+</button>
+                                </div>
+                                <div class="price-option">
+                                    <span class="size-label">0,50 cl.</span>
+                                    <span class="price">25 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Pepsi" data-size="500ml" data-price="25">+</button>
+                                </div>
+                                <div class="price-option">
+                                    <span class="size-label">150 cl.</span>
+                                    <span class="price">35 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Pepsi" data-size="1500ml" data-price="35">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/pepsimax.png" alt="Sprite" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Pepsi Max</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">33 cl.</span>
+                                    <span class="price">15 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Pepsi Max" data-size="330ml" data-price="15">+</button>
+                                </div>
+                                <div class="price-option">
+                                    <span class="size-label">0,50 cl.</span>
+                                    <span class="price">25 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Pepsi Max" data-size="500ml" data-price="25">+</button>
+                                </div>
+                                <div class="price-option">
+                                    <span class="size-label">150 cl.</span>
+                                    <span class="price">35 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Pepsi Max" data-size="1500ml" data-price="35">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/faxekondi.png" alt="Sprite" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Faxe kondi</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">33 cl.</span>
+                                    <span class="price">15 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Faxe kondi" data-size="330ml" data-price="15">+</button>
+                                </div>
+                                <div class="price-option">
+                                    <span class="size-label">0,50 cl.</span>
+                                    <span class="price">25 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Faxe kondi" data-size="500ml" data-price="25">+</button>
+                                </div>
+                                <div class="price-option">
+                                    <span class="size-label">150 cl.</span>
+                                    <span class="price">35 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Faxe kondi" data-size="1500ml" data-price="35">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/vand.jpg" alt="Fanta" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Vand</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">200ml</span>
+                                    <span class="price">15 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Vand" data-size="200ml" data-price="15">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/wPT_Tuborg Grøn.jpg" alt="Vand" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Tuborg Grøn</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">250ml</span>
+                                    <span class="price">25 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Tuborg Grøn" data-size="250ml" data-price="30">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="images/vin.png" alt="Milkshake" class="menu-image">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Rødvin</h3>
+                        <p class="menu-description"></p>
+                        <div class="menu-item-footer">
+                            <div class="price-options">
+                                <div class="price-option">
+                                    <span class="size-label">1 flaske</span>
+                                    <span class="price">120 DKK</span>
+                                    <button class="add-to-cart-btn" data-name="Milkshake" data-size="400ml" data-price="25">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View Full Menu Button -->
+        <div class="view-full-menu">
+            <button class="view-menu-btn">Se hele menuen</button>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <img src="images/goldlogo.png" alt="Logo" class="logo-desktop">
+                    <img src="images/mobillogo.png" alt="Rød banner logo" class="logo-mobile">
+                </a>
+                <p class="footer-tagline">Ægte smag siden 1997</p>
+                <div class="footer-address">
+                    <p>Jordbrovej 11</p>
+                    <p>8200 Århus N</p>
+                    <p>tlf.: <a href="tel:86161888">86161888</a> / <a href="tel:86161898">86 16 18 98</a></p>
+                    <p>CVR.: 34568006</p>
+                    <p>Email: <a href="mailto:info@jerrysrestaurant.dk">info@jerrysrestaurant.dk</a></p>
+                    <p><a href="handelsbetingelser.html">handelsbetingelser</a></p>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Support</h3>
+                <p class="control-report">
+                    <a class="control-report-link" href="https://www.findsmiley.dk/1239021" target="_blank" rel="noopener">
+                        <img src="images/kontrolrapport.png" alt="Se kontrolrapport">
+                    </a>
+                </p>
+                <p class="support-text">Teknisk support: <a href="mailto:info@easy2eat.dk">info@easy2eat.dk</a></p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Åbningstider</h3>
+                <p>Mandag: 16:00 - 21:00</p>
+                <p>Tirsdag - Torsdag: 16:30 - 21:00</p>
+                <p>Fredag - Søndag: 12:00 - 21:00</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Leverandør</h3>
+                <p>Copyright © 2025</p>
+                <p>Få din restaurant online i dag.</p>
+                <p>Leveret af <a href="https://easy2eat.dk" target="_blank" rel="noopener">Easy2eat ApS</a></p>
+                <p>Webudvikling: Athena Habibi.</p>
+            </div>
+        </div>
+        <div class="Footer-bottom">© 1997–2025 Jerry's Restaurant • Alle rettigheder forbeholdes</div>
+    </footer>
+
+    <script src="menukort.js" defer></script>
+</body>
+</html>

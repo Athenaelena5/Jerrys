@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="logind.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100..900&family=Kalnia:wght@100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Sen:wght@400..800&family=Teko:wght@300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <title>Log Ind - Jerry's Restaurant</title>
+</head>
+   
+<body>
+    <div class="off-screen-menu">
+        <ul>
+            <li><a href="index.html">Forside</a></li>
+            <li><a href="menukort.html">Menukort</a></li>
+            <li><a href="om-os.html">Om os</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </div>
+    
+    <nav>
+        <div class="ham-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <header> 
+        <nav class="header-nav">
+             <a href="index.html" class="logo">
+                 <img src="images/goldlogo.png" alt="Logo" class="logo-desktop">
+                 <img src="images/mobillogo.png" alt="Rød banner logo" class="logo-mobile">
+             </a>
+             <ul class="nav-links">
+                 <li><a href="menukort.html">Menukort</a></li>
+                 <li><a href="info.html">Information</a></li>
+                 <li><a href="logind.html">log-ind</a></li>
+             </ul>  
+         </nav>
+    </header>
+
+    <main class="login-container">
+        <div class="login-content">
+            <div class="login-form-section">
+                <h1 class="login-title">Log Ind</h1>
+                <p class="login-subtitle">Log ind eller opret en konto</p>
+                
+                <form class="login-form">
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Kode:</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    
+                    <div class="forgot-password">
+                        <span>Glemt adgangskode??</span>
+                        <a href="#" class="forgot-link">Klik Her</a>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">LOGIND</button>
+                </form>
+            </div>
+            
+            <div class="create-account-section">
+                <h3>Ingen konto?</h3>
+                <button class="create-account-btn">Opret</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <img src="images/goldlogo.png" alt="Logo" class="logo-desktop">
+                    <img src="images/mobillogo.png" alt="Rød banner logo" class="logo-mobile">
+                </a>
+                <p class="footer-tagline">Ægte smag siden 1997</p>
+                <div class="footer-address">
+                    <p>Jordbrovej 11</p>
+                    <p>8200 Århus N</p>
+                    <p>tlf.: <a href="tel:86161888">86161888</a> / <a href="tel:86161898">86 16 18 98</a></p>
+                    <p>CVR.: 34568006</p>
+                    <p>Email: <a href="mailto:info@jerrysrestaurant.dk">info@jerrysrestaurant.dk</a></p>
+                    <p><a href="handelsbetingelser.html">handelsbetingelser</a></p>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Support</h3>
+                <p class="control-report">
+                    <a class="control-report-link" href="https://www.findsmiley.dk/1239021" target="_blank" rel="noopener">
+                        <img src="images/kontrolrapport.png" alt="Se kontrolrapport">
+                    </a>
+                </p>
+                <p class="support-text">Teknisk support: <a href="mailto:info@easy2eat.dk">info@easy2eat.dk</a></p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Åbningstider</h3>
+                <p>Mandag: 16:00 - 21:00</p>
+                <p>Tirsdag - Torsdag: 16:30 - 21:00</p>
+                <p>Fredag - Søndag: 12:00 - 21:00</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Leverandør</h3>
+                <p>Copyright © 2025</p>
+                <p>Få din restaurant online i dag.</p>
+                <p>Leveret af <a href="https://easy2eat.dk" target="_blank" rel="noopener">Easy2eat ApS</a></p>
+                <p>Webudvikling: Athena Habibi.</p>
+            </div>
+        </div>
+        <div class="Footer-bottom">© 1997–2025 Jerry's Restaurant • Alle rettigheder forbeholdes</div>
+    </footer>
+</body>
+</html>

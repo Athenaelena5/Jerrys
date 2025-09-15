@@ -1,0 +1,805 @@
+body {
+    font-family: 'Oswald', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #F3EEE8; /* Baggrundsfarve */
+}
+.nav-links li a {
+    font-family: 'Oswald', sans-serif; /* Kun til links */
+    font-weight: 300; /* Vægt (400: normal, 500: medium, 600: semibold) */
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #322d27; /* Sort tekst */
+    font-size: 25px;
+    transition: color 0.3s;
+}
+
+/* Styling til header */
+header {
+    background-color: #A7927F; /* Match baggrundsfarve fra dit design */
+    padding: 10px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Let skygge */
+}
+
+/* Navigation styling */
+.header-nav {
+    background-color: #A7927F; 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Links styling */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 200px;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links li a:hover {
+    color: #5A4F46; /* Orange hover */
+}
+
+/* Logo styling */
+.logo img {
+    max-height: 130px; /* Juster logoets størrelse */
+    object-fit: contain;
+}
+
+
+/*intro video-styling*/
+section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px; /* Tilføj lidt indvendig margen */
+    
+}
+video {
+    margin-top: -2%;
+    max-width: 103%; /* Begræns den maksimale bredde */
+    height: auto;
+    aspect-ratio: 16/9; /* Bevarer videoens proportioner */
+    border: 1px solid #aeaaaa; /* Tilføj en kant for at se ændringerne tydeligere */
+}
+
+
+
+/*intro tekst-styling*/
+.main {
+    padding: 20px;
+}
+
+.overskrift {
+    text-align: center;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 8px;
+    line-height: normal;
+    letter-spacing: 1.28px;
+    max-width: 800px;
+    margin-bottom: 15%;
+    margin-top: 6%;
+}
+
+.top-overskrift h2 {
+    color: #322D27; /* En varm farve til overskriften */
+    font-size: 2rem;
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 64px;
+}
+
+.top-overskrift p {
+    color: #322D27;
+    font-size: 36px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    width: 1137px;
+    height: 338px;
+    flex-shrink: 0;
+    font-family: 'roboto condensed', sans-serif;
+    text-align: left
+}
+
+/* Til skærme mindre end 1200px */
+@media (max-width: 1200px) {
+    .top-overskrift h2 {
+        font-size: 48px;
+    }
+
+    .top-overskrift p {
+        font-size: 30px;
+        width: 900px;
+        height: auto;
+    }
+}
+
+/* Til skærme mindre end 768px */
+@media (max-width: 768px) {
+    .top-overskrift h2 {
+        font-size: 36px;
+    }
+
+    .top-overskrift p {
+        font-size: 24px;
+        width: 100%;
+        height: auto;
+        text-align: center;
+    }
+
+    .overskrift {
+        margin-bottom: 10%;
+        margin-top: 4%;
+    }
+}
+
+/* Til mobilskærme */
+@media (max-width: 480px) {
+    .top-overskrift h2 {
+        font-size: 28px;
+    }
+
+    .top-overskrift p {
+        font-size: 18px;
+        width: 100%;
+        height: auto;
+        text-align: center;
+    }
+
+    .overskrift {
+        margin-bottom: 5%;
+        margin-top: 2%;
+    }
+}
+
+
+
+/* Container styling */
+.content-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px; /* Afstand mellem tekst og billede */
+    margin: 40px auto;
+    max-width: 1200px;
+    padding: 0 20px;
+    position: absolute;
+    bottom: -150%; /* Juster, hvor meget ned containeren skal flyttes */
+    left: 0;
+    right: 20;
+    margin: 0 auto;
+}
+
+/* Tekstindhold 1996*/
+.text-content {
+    flex: 1; /* Fyld pladsen proportionalt */
+    max-width: 40%; /* Begræns bredden af tekstsektionen */
+    text-align: left;
+    margin-left: 13%;
+    margin-left: 9%;
+    margin-bottom: -15%;
+
+}
+
+.text-content h2 {
+    font-family: 'oswald', sans-serif;
+    font-weight: 200;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    margin-left: 13%;
+}
+
+.text-content p {
+    font-family: 'roboto condensed', sans-serif;
+    font-size: 2rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-weight: 900;
+    margin-left: 7%;
+}
+
+/*teksten over hover knappen*/
+
+.container-text{
+    font-family: 'roboto condensed', sans-serif;
+    font-size: 2rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-weight: 200;
+}
+
+.text-p{
+    color: #322D27;
+font-family: "Roboto Condensed";
+font-size: 20px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+margin-right: 35%;
+position: absolute;
+bottom: -180%;
+left: 2%;
+right: 0;
+margin-left: 5%;
+bottom: -260%;
+
+}
+
+
+.button {
+    display: inline-block;
+    background-color: #322D27; /* Mørk baggrund */
+    font-family: 'roboto condensed', sans-serif;
+    color: #fff;
+    padding: 10px 20px;
+    font-size: 26px;
+    border: none;
+    border-radius: 13px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s;
+    width: 275px;
+    height: 67px;
+    flex-shrink: 0;
+    margin-left: 8%;
+    margin-bottom: 35%;
+    margin-top: 9%;
+}
+
+.button:hover {
+    background-color: #5A4F46;
+    font-family: 'roboto condensed', sans-serif;
+    font-size: 26px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+
+/* Responsiv styling */
+@media (max-width: 768px) {
+    .content-container {
+        flex-direction: column; /* Stak elementerne vertikalt */
+        gap: 10px; /* Mindre afstand mellem elementerne */
+        position: static; /* Fjern 'absolute' for små skærme */
+        margin: 20px auto; /* Centrér indholdet */
+    }
+
+    .text-content {
+        max-width: 100%; /* Gør teksten fuld bredde */
+        margin: 0 10px; /* Tilføj lidt luft på siderne */
+        text-align: left; /* Centrér teksten */
+        font-weight: 40px;
+        font-weight: 700;
+        line-height: normal;
+    }
+
+    .text-p {
+        position: static; /* Fjern 'absolute' placering */
+        margin: 20px 0; /* Tilføj luft omkring teksten */
+        font-size: 13px; /* Mindre skrifttype */
+        text-align:start;
+      
+    }
+
+    .button {
+        margin-left: 20%; /* Centrér knappen */
+        font-size: 1.1rem; /* Reducér størrelsen på knappen */
+        text-align: center;
+        width: 60%;
+
+    }
+}
+
+
+
+
+
+
+
+
+
+/*billede + tekst*/
+.image-container {
+    position: relative;
+    width: 100%; /* Justér bredde */
+    max-width: 650px; /* Tilpas størrelse */
+    margin: 20px auto;
+}
+
+.image-container img {
+    margin-left: 65%;
+    width: 80%;
+    height: auto;
+    border-radius: 0px; /* Afrundede hjørner */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Let skygge */
+}
+
+.overlay {
+    position: absolute;
+    top: 50%;
+    right: 20%; /* Flytter overlay til højre */
+    transform: translateY(-50%);
+    background-color: #7E705F; /* Mørk gennemsigtig baggrund */
+    padding: 15px 20px;
+    border-radius: 0px;
+    color: #f9f9f9;
+    text-align: center; /* Tekstjustering */
+    width: 200px; /* Boksen bredde */
+    
+}
+
+.overlay h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    font-family: 'Oswald', sans-serif;
+}
+
+.overlay p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    font-family: 'roboto condensed', sans-serif;
+}
+
+
+/* Responsiv tilpasning */
+/* Skjul billede på skærme mindre end 768px */
+@media (max-width: 768px) {
+    .image-container img {
+        display: none; /* Skjul billedet */
+    }
+
+    .overlay {
+        position: static; /* Fjern absolut positionering */
+        transform: none;
+        width: 100%; /* Fyld næsten hele skærmens bredde */
+        margin: 10px auto; /* Centrer overlayet */
+        padding: 10px 15px; /* Mindre padding */
+    }
+
+    .overlay h3 {
+        font-size: 2.5rem; /* Mindre overskrift */
+    }
+
+    .overlay p {
+        font-size: 1rem; /* Mindre tekst */
+    }
+}
+
+/* Ekstra tilpasning for telefon (under 480px) */
+@media (max-width: 480px) {
+    .overlay {
+        width: 90%; /* Fyld hele bredden */
+        padding: 8px 10px;
+    }
+
+    .overlay h3 {
+        font-size: 2.3rem; /* Reducér størrelse yderligere */
+    }
+
+    .overlay p {
+        font-size: 2.2rem;
+    }
+}
+
+
+
+
+
+/*FOOTER*/
+
+.footer{
+    background-color: #A7927F;
+    color: #322D27;
+    padding: 20px 0;
+    margin-top: 40px;
+ /*   display: flex;
+    justify-content: space-around;
+    align-items: flex-start;*/
+}
+
+.footer-container{
+    display: flex;
+    justify-content: space-around;
+    /*width: 100%;*/
+    align-items: flex-start;
+    padding:0 20px;
+}
+
+.footer-sektion{
+    text-align: center;
+    /*flex: 1;*/
+}
+
+.footer-sektion h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 25px;
+    font-weight: 300;
+    margin-bottom: 10px;
+}
+
+.some-ikoner-box{
+    display: flex;
+    gap:16px;
+}
+
+.social-ikoner {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.social-ikoner a img {
+    width: 24px;
+    height: 24px;
+}
+
+.tlf{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap:16px;
+}
+
+.mail{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap:16px;
+}
+
+.kontakt-sektion p {
+    line-height: 1.8;   
+    font-family: "Roboto Condensed";
+    /*font-size: 24px;*/
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.kontakt-sektion p:hover{
+    color: #5A4F46;
+}
+
+.lokation-ikon-tekst{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap:16px;
+}
+
+.lokation-ikon-tekst svg:hover{
+    color:#5A4F46;
+}
+
+.adresse-sektion a {
+    line-height: 1.8;
+    display: flex;
+    text-decoration: none;
+    color:#322d27;
+    font-family: "Roboto Condensed";
+    /*font-size: 24px;*/
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.adresse-sektion a:hover{
+    color: #5A4F46;
+}
+
+.Footer-bottom {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 12px;
+    font-family: "Roboto Condensed";
+    /*font-size: 24px;*/
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+@media (max-width: 768px) {
+    main{
+        padding:0;
+        margin:0;
+    }
+    
+    .footer-container {
+        flex-direction: column;
+        align-items:flex-start;
+        padding-left: 40px;
+    }
+
+    .footer-sektion {
+        margin-bottom: 20px;
+    }
+
+    .footer h1{
+        display: flex;
+        align-items: flex-start;
+    }
+}
+
+
+
+
+
+
+
+
+
+/* Hamburger Menu Styles */
+.ham-menu {
+    height: 40px; 
+    width: 40px; 
+    margin-left: 20px; /* Margin til at skubbe det til venstre */
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    cursor: pointer; /* Cursor til pointer */
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-around; 
+}
+
+.ham-menu span {
+    height: 4px; 
+    width: 100%; 
+    background-color: #322d27; 
+    border-radius: 5px; 
+    transition: all 0.3s ease; 
+}
+
+/* Transformations for the active state */
+.ham-menu.active span:nth-child(1) {
+    transform: translateY(10px) rotate(45deg); /* Rotate the top line down to form the top of the X */
+}
+
+.ham-menu.active span:nth-child(2) {
+    opacity: 0; /* Hide the middle line */
+}
+
+.ham-menu.active span:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg); /* Rotate the bottom line up to form the bottom of the X */
+}
+
+/* Off-Screen Menu Styles */
+.off-screen-menu {
+    background-color: #A7927F; 
+    height: 100vh;
+    width: 100%;
+    max-width: 450px;
+    position: fixed;
+    top: 0;
+    right: -450px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 2rem; 
+    transition: right .3s ease; /* Smooth transition */
+    z-index: 999; 
+}
+
+.off-screen-menu.active {
+    right: 0; /* Slide in når aktiv */
+}
+
+.off-screen-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.off-screen-menu li {
+    margin: 20px 0; /* Mellemrum mellem menu links */
+}
+
+.off-screen-menu a {
+    text-decoration: none; /* Fjern understregning */
+    color: #322d27; /* Match tekstfarve */
+    font-family: 'Oswald', sans-serif; /* Match skrifttype */
+    font-size: 38px; /* Øg skrifttypestørrelse for links */
+    transition: color 0.3s; /* Glidende farveovergang */
+    padding: 10px 0; /* Tilføj polstring for bedre klikområde */
+}
+
+.off-screen-menu a:hover {
+    color: #5A4F46; /* Skift farve ved hover */
+}
+
+/* Base styles for nav links */
+.header-nav .nav-links {
+    display: flex; /* Show nav links by default */
+}
+
+/* Hide the hamburger menu and off-screen menu by default */
+.ham-menu {
+    display: none; /* Hide hamburger menu by default */
+}
+
+Media query for mobile screens
+@media (max-width: 768px) {
+    /* Hide the regular navigation links on mobile */
+    .header-nav .nav-links {
+        display: none; /* Hide nav links on mobile */
+    }
+
+    /* Show the hamburger menu on mobile */
+    .ham-menu {
+        display: flex; /* Show hamburger menu */
+        flex-direction: column; /* Align spans vertically */
+    }
+
+    /* Show the off-screen menu when active */
+    .off-screen-menu.active {
+        right: 0; /* Slide in when active */
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Til små og mellemstore mobilskærme */
+@media only screen and (max-width: 768px) {
+    /* Top-overskrift */
+    .top-overskrift h2 {
+        font-size: 35; /* Tilpasset mindre telefoner */
+        margin-bottom: 1px;
+        margin-top: -40px;
+    }
+
+    .top-overskrift p {
+        font-size: 16px;
+        width: 90%; /* Mindre bredde for bedre centrering */
+      text-align: left;
+        margin-top: 5px;
+        margin-left: 25px;
+    }
+
+    .header-nav .nav-links {
+        display: none;
+    }
+
+    /* Show the hamburger menu on mobile */
+    .ham-menu {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Show the off-screen menu when active */
+    .off-screen-menu.active {
+        right: 0;
+    }
+
+    /* Adjust navigation layout */
+    .header-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 10px;
+    }
+
+
+    .overskrift {
+        margin-bottom: 4%; /* Justering for at undgå for meget plads */
+        margin-top: 10%;
+    }
+
+    .text-p {
+        color: #322D27;
+        font-size: 20px;
+        font-family: 'Roboto Condensed', sans-serif;
+        position: absolute;
+        bottom: -300%;
+        left: 2%;
+        margin-left: 5%;
+    }
+
+    /* Knappen */
+    .button {
+        width: 50%;
+        font-size: 1.3rem;
+        margin-left: 25%; /* Sørger for, at knappen er centreret */
+        margin-top: 50px;
+    }
+
+    /* Tekstindhold */
+    .text-content h2 {
+        font-size: 24px;
+        margin-left: 0;
+        margin-bottom: 180px;
+        text-align: center; /* Centrer overskriften */
+    }
+
+    .text-content p {
+        font-size: 30px; /* Mindre tekst for bedre læsbarhed */
+        margin-left: 30px;
+        width: 90%;
+        text-align: center;
+        margin-top: -150px;
+
+    }
+
+    .text-p {
+        position: static;
+        margin-top: -30px;
+        font-size: 15px;
+        text-align: left;
+
+    }
+
+    section video {
+        display: none;
+    }
+
+    /* Overlay-tekst */
+
+
+    .overlay {
+        margin-top: 150px;
+        padding: 50px;
+      margin-right: -16px;
+    }
+
+    .overlay h3 {
+        font-size: 2rem; /* Mindre overskrift for mindre skærme */
+    }
+
+    .overlay p {
+        font-size: 1.5rem;
+    }
+
+    /* Billede */
+    .image-container img {
+        display: none; /* Skjul billede på mobil */
+    }
+
+  
+
+    .footer-container {
+        flex-direction: column;
+        align-items:flex-start;
+        padding-left: 40px;
+        margin-top: 50px;
+    }
+
+    .footer-sektion {
+        margin-bottom: 20px;
+    }
+
+    .footer h1{
+        display: flex;
+        align-items: flex-start;
+    }
+    
+    .footer {
+        margin-top: 500px;
+    }
+
+}
+
+
+@media only screen and (max-width: 1024px) {

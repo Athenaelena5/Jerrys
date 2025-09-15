@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100..900&family=Kalnia:wght@100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Sen:wght@400..800&family=Teko:wght@300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <title>Jerry's Restaurant</title>
+</head>
+   
+<body>
+    <div class="off-screen-menu">
+        <ul>
+            <li><a href="index.html">Forside</a></li>
+            <li><a href="menukort.html">Menukort</a></li>
+            <li><a href="om-os.html">Om os</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </div>
+    
+    <nav>
+        <div class="ham-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <header> 
+        <nav class="header-nav">
+             <a href="index.html" class="logo">
+                 <img src="images/goldlogo.png" alt="Logo" class="logo-desktop">
+                 <img src="images/mobillogo.png" alt="Rød banner logo" class="logo-mobile">
+             </a>
+             <ul class="nav-links">
+                 <li><a href="menukort.html">Menukort</a></li>
+                 <li><a href="info.html">Information</a></li>
+                 <li><a href="logind.html">log-ind</a></li>
+             </ul>  
+         </nav>
+    </header>
+
+    <main class="hero-section">
+        <!-- Full-screen video background -->
+        <div class="video-background">
+            <video autoplay loop muted playsinline>
+                <source src="video/introvideopt2.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+
+        <!-- Left-side content overlay -->
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="main-title">
+                    <span class="title-line">Jerry's</span>
+                    <span class="title-line">Restaurant</span>
+                </h1>
+                <p class="hero-tagline">En lækker oplevelse siden 1997</p>
+                <div class="hero-description">
+                    <p>Ægte smag, frisk kvalitet. Din lokale pizzafavorit gennem generationer. Vi serverer lækre pizzaer lavet med kærlighed og de bedste råvarer.</p>
+                </div>
+                <div class="hero-buttons">
+                    <a href="menukort.html" class="cta-button primary">Se Menukort</a>
+                    <a href="info.html" class="cta-button secondary">information</a>
+                </div>
+            </div>
+        </div>
+
+     
+
+        <!-- Opening hours info box -->
+        <div class="opening-hours">
+            <h3>Åbningstider</h3>
+            <div class="hours-content">
+                <div class="hours-row">
+                    <span class="day">Mandag</span>
+                    <span class="time">16:00 - 21:00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Tirsdag - Torsdag</span>
+                    <span class="time">16:30 - 21:00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Fredag - Søndag</span>
+                    <span class="time">12:00 - 21:00</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Exquisite Flavors Section -->
+    <section class="exquisite-flavors-section">
+        <div class="exquisite-flavors-container">
+            <h2 class="exquisite-flavors-title">Nyd vores udsøgte smage</h2>
+            <div class="food-cards-grid">
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="images/pizza3.png" alt="Kødelsker Pizza">
+                    </div>
+                    <h3 class="food-title">Nyhed: Lækker kartoffelpizza med mozzarella og hjemmelavet pesto </h3>
+                    <p class="food-description">En pizza fyldt med de bedste og mest friske ingredienser, der vil tilfredsstille enhver smag.</p>
+                    <a href="menukort.html" class="order-now-btn">Bestil Nu</a>
+                </div>
+                
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="images/burger3.png" alt="Frikadelle Parmesan Sub">
+                    </div>
+                    <h3 class="food-title">For kødelskere: Juicy burger med bacon og ost</h3>
+                    <p class="food-description">Saftige frikadeller med smeltet parmesan i et friskstegt brød - en perfekt kombination af smag og tekstur.</p>
+                    <a href="menukort.html" class="order-now-btn">Bestil Nu</a>
+                </div>
+                
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="images/rulle3.png" alt="Den Klassiske Calzone">
+                    </div>
+                    <h3 class="food-title">Rullekebab: Den Klassiske rulle med kebab</h3>
+                    <p class="food-description">En traditionel calzone fyldt med de fineste oste og friske ingredienser, bagt til perfektion.</p>
+                    <a href="menukort.html" class="order-now-btn">Bestil Nu</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="testimonials-container">
+            <div class="testimonials-header">
+                <h2>Hvad vores gæster siger</h2>
+                <p>Se vores seneste anmeldelser!</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="profile-picture">
+                        <img src="images/person3.jpg" alt="Jeremy Collins" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiM0QUNGRkYiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAxMmMyLjIxIDAgNC0xLjc5IDQtNHMtMS43OS00LTQtNC00IDEuNzktNCA0IDEuNzkgNCA0IDR6bTAgMmMtMi42NyAwLTggMS4zNC04IDR2MmgxNnYtMmMwLTIuNjYtNS4zMy00LTgtNHoiLz4KPC9zdmc+Cjwvc3ZnPgo='">
+                    </div>
+                    <div class="review-content">
+                        <p class="review-text">"Fantastisk oplevelse! Vi blev mødt af venligt personale og en hyggelig stemning, der straks fik os til at føle os velkomne. Pizzaen var intet mindre end fremragende. Helt klart et sted, jeg kommer tilbage til!"</p>
+                        <div class="star-rating">
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <h4 class="reviewer-name">Maria</h4>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="profile-picture">
+                        <img src="images/person1.jpg" alt="Isabella" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiNGRjY5QjIiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAxMmMyLjIxIDAgNC0xLjc5IDQtNHMtMS43OS00LTQtNC00IDEuNzktNCA0IDEuNzkgNCA0IDR6bTAgMmMtMi42NyAwLTggMS4zNC04IDR2MmgxNnYtMmMwLTIuNjYtNS4zMy00LTgtNHoiLz4KPC9zdmc+Cjwvc3ZnPgo='">
+                    </div>
+                    <div class="review-content">
+                        <p class="review-text">"This place is great. The owners are great the food is great and they really put their all into their product. Now our go to pizza place after just a few months."</p>
+                        <div class="star-rating">
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <h4 class="reviewer-name">Isabella</h4>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="profile-picture">
+                        <img src="images/person2.jpg" alt="Alexander" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiM2NjY2NjYiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAxMmMyLjIxIDAgNC0xLjc5IDQtNHMtMS43OS00LTQtNC00IDEuNzktNCA0IDEuNzkgNCA0IDR6bTAgMmMtMi42NyAwLTggMS4zNC04IDR2MmgxNnYtMmMwLTIuNjYtNS4zMy00LTgtNHoiLz4KPC9zdmc+Cjwvc3ZnPgo='">
+                    </div>
+                    <div class="review-content">
+                        <p class="review-text">"Super venlig betjening og en dejlig afslappet atmosfære. Pizzaen var perfekt bagt, og ingredienserne smagte friskt og autentisk. En rigtig god oplevelse hele vejen rundt."</p>
+                        <div class="star-rating">
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <h4 class="reviewer-name">Alexander</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Potato Pizza Section -->
+    <section class="pizza-feature-section">
+        <div class="pizza-feature-container">
+            <div class="pizza-image-container">
+                <img src="images/wPT_Jerry's Restaurant_Cover.JPG" alt="Kartoffelpizza" class="pizza-feature-image">
+                <div class="contact-overlay">
+                    <h3>Kom og besøg os</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <span>+45 86 16 18 88</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">✉️</span>
+                            <span>info@jerrysrestaurant.dk</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <span>Jordbrovej 11, 8200 Aarhus N</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pizza-content">
+                <h2>Hvorfor vælge Jerry's Restaurant?</h2>
+                <div class="pizza-description">
+                    <p>Din families sundhed, lykke og smag i hver bid. Jerry's Restaurant startede med en mission om at levere mere end bare mad.</p>
+                    <p>Vi fokuserer på kvalitet, bæredygtighed og glæde - og tilbyder retter, der er lige så nærende som de er lækre. Uanset om du spiser her eller bestiller ud, er vi her for at omdefinere din spiseoplevelse.</p>
+                </div>
+                <a href="menukort.html" class="learn-more-btn">Lær mere om os</a>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <img src="images/goldlogo.png" alt="Logo" class="logo-desktop">
+                    <img src="images/mobillogo.png" alt="Rød banner logo" class="logo-mobile">
+                </a>
+                <p class="footer-tagline">Ægte smag siden 1997</p>
+                <div class="footer-address">
+                    <p>Jordbrovej 11</p>
+                    <p>8200 Århus N</p>
+                    <p>tlf.: <a href="tel:86161888">86161888</a> / <a href="tel:86161898">86 16 18 98</a></p>
+                    <p>CVR.: 34568006</p>
+                    <p>Email: <a href="mailto:info@jerrysrestaurant.dk">info@jerrysrestaurant.dk</a></p>
+                    <p><a href="handelsbetingelser.html">handelsbetingelser</a></p>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Support</h3>
+                <p class="control-report">
+                    <a class="control-report-link" href="https://www.findsmiley.dk/1239021" target="_blank" rel="noopener">
+                        <img src="images/kontrolrapport.png" alt="Se kontrolrapport">
+                    </a>
+                </p>
+                <p class="support-text">Teknisk support: <a href="mailto:info@easy2eat.dk">info@easy2eat.dk</a></p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Åbningstider</h3>
+                <p>Mandag: 16:00 - 21:00</p>
+                <p>Tirsdag - Torsdag: 16:30 - 21:00</p>
+                <p>Fredag - Søndag: 12:00 - 21:00</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Leverandør</h3>
+                <p>Copyright © 2025</p>
+                <p>Få din restaurant online i dag.</p>
+                <p>Leveret af <a href="https://easy2eat.dk" target="_blank" rel="noopener">Easy2eat ApS</a></p>
+                <p>Webudvikling: Athena Habibi.</p>
+            </div>
+        </div>
+        <div class="Footer-bottom">© 1997–2025 Jerry's Restaurant • Alle rettigheder forbeholdes</div>
+    </footer>
+    
+    </body>
+    </html>
